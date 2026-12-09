@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="{{ t.html_lang if t else 'uz' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ t.default_title }}{% endblock %} — TURONLIKLAR Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0756F5;
+      --primary-dark: #0540b8;
+      --bg: #f4f6fa;
+      --sidebar: #1e293b;
+      --sidebar-text: #94a3b8;
+      --sidebar-active: #ffffff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+    
+    /* Sidebar */
+    .sidebar { width: 260px; background: var(--sidebar); color: var(--sidebar-text); display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+    .sidebar-brand { padding: 24px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); color: white; text-decoration: none; font-size: 18px; font-weight: bold; }
+    .sidebar-brand span { color: #60a5fa; }
+    .sidebar-menu { list-style: none; padding: 20px 10px; flex: 1; overflow-y: auto; }
+    .sidebar-item { margin-bottom: 4px; }
+    .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--sidebar-text); text-decoration: none; border-radius: 8px; font-weight: 500; font-size: 15px; transition: all 0.2s; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,0.08); color: var(--sidebar-active); }
+    .sidebar-link.active { background: var(--primary); color: white; }
+    .sidebar-badge { margin-left: auto; background: var(--danger); color: white; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: bold; }
+    .sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; }
+    
+    /* Main Content */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { min-height: 68px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 10px 30px; position: sticky; top: 0; z-index: 10; gap: 12px; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 15px; }
+    .topbar-title { font-size: 20px; font-weight: 700; color: #0f172a; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-site { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-site:hover { background: #dbeafe; }
+
+    /* Language switcher */
+    .lang-switch { display: inline-flex; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 3px; gap: 2px; }
+    .lang-switch a { padding: 5px 11px; border-radius: 4px; font-size: 13px; font-weight: 700; text-decoration: none; color: #475569; transition: all 0.15s; }
+    .lang-switch a:hover { color: #0f172a; }
+    .lang-switch a.active { background: var(--primary); color: white; }
+    
+    .content-body { padding: 30px; flex: 1; }
+    
+    /* Alerts */
+    .alert { padding: 14px 18px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; display: flex; align-items: center; gap: 12px; }
+    .alert-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px; overflow: hidden; }
+    .card-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+    .card-body { padding: 24px; }
+    
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-secondary { background: white; border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #f8fafc; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    
+    /* Tables */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 12px 16px; background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+    tr:hover td { background: #fafafa; }
+    
+    /* Badges */
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .badge-primary { background: #dbeafe; color: #1e40af; }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+    
+    /* Forms */
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 8px; }
+    .form-control { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: white; color: var(--text); transition: border-color 0.2s; }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(7, 86, 245, 0.15); }
+    textarea.form-control { resize: vertical; min-height: 120px; font-family: inherit; }
+    .form-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .form-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+    
+    @media (max-width: 900px) {
+      .sidebar { width: 64px; }
+      .sidebar-brand span, .sidebar-link span, .sidebar-footer span { display: none; }
+      .sidebar-brand { justify-content: center; padding: 18px 0; }
+      .sidebar-link { justify-content: center; padding: 14px 0; position: relative; }
+      .sidebar-badge { position: absolute; top: 6px; right: 6px; padding: 1px 5px; font-size: 10px; }
+      .topbar { padding: 10px 16px; }
+      .topbar-title { font-size: 17px; }
+      .content-body { padding: 16px; }
+      .card-header, .card-body { padding: 16px; }
+      .btn-site span { display: none; }
+    }
+    @media (max-width: 600px) {
+      .admin-user-chip { display: none !important; }
+      .grid-2, .grid-3, .grid-cats { grid-template-columns: 1fr !important; }
+    }
+
+    /* Dark Mode for Admin */
+    .btn-theme-admin { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--border); background: #f8fafc; color: #334155; cursor: pointer; font-size: 15px; transition: all 0.2s; }
+    .btn-theme-admin:hover { background: #e2e8f0; }
+    body.dark-mode { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --text-muted: #94a3b8; --border: #334155; }
+    body.dark-mode .topbar { background: #1e293b; border-bottom-color: #334155; }
+    body.dark-mode .topbar-title, body.dark-mode .card-title, body.dark-mode .stat-info h3, body.dark-mode .form-label,
+    body.dark-mode td, body.dark-mode td strong, body.dark-mode td div, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 { color: #ffffff !important; }
+    body.dark-mode .form-control { background: #0f172a; border-color: #334155; color: #ffffff; }
+    body.dark-mode .stat-card { background: #1e293b; border-color: #334155; }
+    body.dark-mode th { background: #0f172a; color: #94a3b8; }
+    body.dark-mode tr:hover td { background: #263348; }
+    body.dark-mode .btn-secondary { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body.dark-mode .btn-secondary:hover { background: #334155; }
+    body.dark-mode .lang-switch { background: #0f172a; border-color: #334155; }
+    body.dark-mode .lang-switch a { color: #94a3b8; }
+    body.dark-mode .btn-site { background: #1e3a8a; border-color: #2563eb; color: #dbeafe; }
+    body.dark-mode .btn-theme-admin { background: #0f172a; border-color: #334155; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="/admin" class="sidebar-brand">
+      <i class="fa-solid fa-newspaper" style="color: #60a5fa; font-size: 22px;"></i>
+      <span>TURONLIKLAR</span>
+    </a>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="/admin" class="sidebar-link {% if active_page == 'dashboard' %}active{% endif %}">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>{{ t.nav_dashboard }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="/admin/news" class="sidebar-link {% if active_page == 'news' %}active{% endif %}">
+          <i class="fa-solid fa-newspaper"></i>
+          <span>{{ t.nav_news }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="/admin/categories" class="sidebar-link {% if active_page == 'categories' %}active{% endif %}">
+          <i class="fa-solid fa-list-check"></i>
+          <span>{{ t.nav_categories }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="/admin/messages" class="sidebar-link {% if active_page == 'messages' %}active{% endif %}">
+          <i class="fa-solid fa-envelope"></i>
+          <span>{{ t.nav_messages }}</span>
+          {% if unread_count and unread_count > 0 %}
+            <span class="sidebar-badge">{{ unread_count }}</span>
+          {% endif %}
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="/admin/ads" class="sidebar-link {% if active_page == 'ads' %}active{% endif %}">
+          <i class="fa-solid fa-rectangle-ad"></i>
+          <span>{{ t.nav_ads }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="/admin/settings" class="sidebar-link {% if active_page == 'settings' %}active{% endif %}">
+          <i class="fa-solid fa-sliders"></i>
+          <span>{{ t.nav_settings }}</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <span style="font-size: 13px; color: #64748b;">{{ t.role_admin }}</span>
+      <a href="/admin/logout" style="color: #ef4444; text-decoration: none;" title="{{ t.logout }}"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+  </aside>
+
+  <!-- Main Wrap -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="topbar-title">{% block page_title %}{{ t.default_title }}{% endblock %}</h1>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn-theme-admin" onclick="toggleTheme()" title="Kechki / Kunduzgi rejim">
+          <i class="fa-solid fa-moon theme-icon-moon"></i>
+          <i class="fa-solid fa-sun theme-icon-sun" style="display:none;"></i>
+        </button>
+        <div class="lang-switch" title="Til / Язык">
+          <a href="/admin/set-lang/uz?redirect={{ request.url.path }}" class="{% if admin_lang == 'uz' %}active{% endif %}">UZ</a>
+          <a href="/admin/set-lang/ru?redirect={{ request.url.path }}" class="{% if admin_lang == 'ru' %}active{% endif %}">РУ</a>
+        </div>
+        <a href="/" target="_blank" class="btn-site">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>{{ t.go_to_site }}</span>
+        </a>
+        <div class="admin-user-chip" style="display:flex; align-items:center; gap:8px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#0f172a;">
+            A
+          </div>
+          <span style="font-size:14px; font-weight:600;">{{ t.admin_label }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-body">
+      {% if message %}
+      <div class="alert alert-success">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>{{ message }}</span>
+      </div>
+      {% endif %}
+      {% if error %}
+      <div class="alert alert-danger">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="/js/theme.js"></script>
+</body>
+</html>

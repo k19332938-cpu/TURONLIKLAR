@@ -1,0 +1,83 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{{ t.msgs_title }}{% endblock %}
+{% block page_title %}{{ t.msgs_page_title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ t.msgs_card_title }}</h2>
+    <span class="badge badge-primary">{{ messages|length }} {{ t.msgs_count_suffix }}</span>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 50px;">ID</th>
+            <th>{{ t.th_sender }}</th>
+            <th>{{ t.th_contacts }}</th>
+            <th>{{ t.th_subject }}</th>
+            <th>{{ t.th_message }}</th>
+            <th>{{ t.th_file }}</th>
+            <th>{{ t.th_date }}</th>
+            <th>{{ t.th_status }}</th>
+            <th style="text-align: right;">{{ t.th_actions }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if messages %}
+            {% for msg in messages %}
+            <tr style="{% if not msg.is_read %}background: #f0f7ff; font-weight: 500;{% endif %}">
+              <td>#{{ msg.id }}</td>
+              <td><strong>{{ msg.name }}</strong></td>
+              <td>
+                <a href="mailto:{{ msg.email }}" style="color:#0756F5; text-decoration:none;">{{ msg.email }}</a><br>
+                <small style="color:#64748b;">{{ msg.phone or '—' }}</small>
+              </td>
+              <td>{{ msg.subject or t.no_subject }}</td>
+              <td style="max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                {{ msg.message }}
+              </td>
+              <td>
+                {% if msg.file_url %}
+                  <a href="/{{ msg.file_url.lstrip('/') }}" target="_blank" class="btn btn-secondary btn-sm" title="{{ t.tip_download_file }}">
+                    <i class="fa-solid fa-paperclip"></i> {{ t.btn_file }}
+                  </a>
+                {% else %}
+                  <span style="color:#94a3b8;">—</span>
+                {% endif %}
+              </td>
+              <td style="color: #64748b; font-size: 13px; white-space: nowrap;">{{ msg.created_at }}</td>
+              <td>
+                {% if msg.is_read %}
+                  <span class="badge badge-success">{{ t.status_read }}</span>
+                {% else %}
+                  <span class="badge badge-danger">{{ t.status_new }}</span>
+                {% endif %}
+              </td>
+              <td style="text-align: right; white-space: nowrap;">
+                <a href="/admin/messages/{{ msg.id }}" class="btn btn-primary btn-sm" title="{{ t.tip_view_detail }}">
+                  <i class="fa-solid fa-envelope-open"></i> {{ t.btn_read }}
+                </a>
+                <form method="POST" action="/admin/messages/delete/{{ msg.id }}" onsubmit="return confirm('{{ t.confirm_delete_msg }}')" style="display:inline;">
+                  <button type="submit" class="btn btn-danger btn-sm" title="{{ t.tip_delete }}">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="9" style="text-align:center; padding: 40px; color: #64748b;">
+                {{ t.msgs_empty }}
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

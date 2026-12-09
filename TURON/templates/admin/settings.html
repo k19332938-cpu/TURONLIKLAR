@@ -1,0 +1,160 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{{ t.settings_title }}{% endblock %}
+{% block page_title %}{{ t.settings_page_title }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px;">
+  <div class="card-header">
+    <h2 class="card-title">{{ t.settings_card_title }}</h2>
+  </div>
+  <div class="card-body">
+    <form method="POST" action="/admin/settings">
+
+      <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+        <i class="fa-solid fa-money-bill-wave" style="color: #10b981;"></i> {{ t.sec_currencies }}
+      </h3>
+      <div class="grid-3" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_usd }}</label>
+          <input type="text" name="currency_usd" value="{{ settings.get('currency_usd', '12820.50') }}" required class="form-control">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_rub }}</label>
+          <input type="text" name="currency_rub" value="{{ settings.get('currency_rub', '137.40') }}" required class="form-control">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_eur }}</label>
+          <input type="text" name="currency_eur" value="{{ settings.get('currency_eur', '13910.00') }}" required class="form-control">
+        </div>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+        <i class="fa-solid fa-address-book" style="color: #0756F5;"></i> {{ t.sec_contacts }}
+      </h3>
+      <div class="form-group">
+        <label class="form-label">{{ t.lbl_tg }}</label>
+        <input type="url" name="telegram_link" value="{{ settings.get('telegram_link', 'https://t.me/sirdaryo24') }}" required class="form-control">
+      </div>
+      <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_ed_phone }}</label>
+          <input type="text" name="phone" value="{{ settings.get('phone', '+998 67 225-00-00') }}" required class="form-control">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_ed_email }}</label>
+          <input type="email" name="email" value="{{ settings.get('email', 'info@sirdaryoliklar24.uz') }}" required class="form-control">
+        </div>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+        <i class="fa-solid fa-mobile-screen-button" style="color: #6366f1;"></i> {{ t.sec_apps }}
+      </h3>
+      <div class="form-group">
+        <label class="form-label">{{ t.lbl_gplay }}</label>
+        <input type="text" name="google_play_link" value="{{ settings.get('google_play_link', '') }}" placeholder="https://play.google.com/store/apps/details?id=..." class="form-control">
+        <small style="color: #64748b; font-size: 12px;">{{ t.hint_gplay }}</small>
+      </div>
+      <div class="form-group">
+        <label class="form-label">{{ t.lbl_appstore }}</label>
+        <input type="text" name="app_store_link" value="{{ settings.get('app_store_link', '') }}" placeholder="https://apps.apple.com/app/..." class="form-control">
+        <small style="color: #64748b; font-size: 12px;">{{ t.hint_appstore }}</small>
+      </div>
+      <div class="form-group">
+        <label class="form-label">{{ t.lbl_apk }}</label>
+        <input type="text" name="apk_download_link" value="{{ settings.get('apk_download_link', '') }}" placeholder="https://... /uploads/sirdaryo24.apk" class="form-control">
+        <small style="color: #64748b; font-size: 12px;">{{ t.hint_apk }}</small>
+      </div>
+
+      <div style="text-align: right; border-top: 1px solid var(--border); padding-top: 20px;">
+        <button type="submit" class="btn btn-primary" style="padding-left: 30px; padding-right: 30px;">
+          <i class="fa-solid fa-floppy-disk"></i> {{ t.btn_save_settings }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="card" style="max-width: 800px; margin-top: 30px;">
+  <div class="card-header">
+    <h2 class="card-title">
+      <i class="fa-solid fa-shield-halved" style="color: #ef4444; margin-right: 8px;"></i>
+      {{ t.sec_security }}
+    </h2>
+  </div>
+  <div class="card-body">
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+      {{ t.sec_security_desc }}
+    </p>
+
+    <form method="POST" action="/admin/change-password">
+      <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_new_login }}</label>
+          <input type="text" name="new_username" placeholder="{{ t.ph_new_login }}" required class="form-control">
+          <small style="color: #64748b; font-size: 12px;">{{ t.hint_new_login }}</small>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_curr_pass }}</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="current_password" name="current_password" placeholder="{{ t.ph_curr_pass }}" required class="form-control" style="padding-right: 42px;">
+            <button type="button" onclick="togglePass('current_password', this)" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: #64748b; padding: 4px; display: flex; align-items: center;" title="{{ t.toggle_password }}">
+              <i class="fa-solid fa-eye eye-open"></i>
+              <i class="fa-solid fa-eye-slash eye-closed" style="display:none;"></i>
+            </button>
+          </div>
+          <small style="color: #64748b; font-size: 12px;">{{ t.hint_curr_pass }}</small>
+        </div>
+      </div>
+
+      <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_new_pass }}</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="new_password" name="new_password" placeholder="{{ t.ph_new_pass }}" required class="form-control" style="padding-right: 42px;">
+            <button type="button" onclick="togglePass('new_password', this)" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: #64748b; padding: 4px; display: flex; align-items: center;" title="{{ t.toggle_password }}">
+              <i class="fa-solid fa-eye eye-open"></i>
+              <i class="fa-solid fa-eye-slash eye-closed" style="display:none;"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">{{ t.lbl_conf_pass }}</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="{{ t.ph_conf_pass }}" required class="form-control" style="padding-right: 42px;">
+            <button type="button" onclick="togglePass('confirm_password', this)" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: #64748b; padding: 4px; display: flex; align-items: center;" title="{{ t.toggle_password }}">
+              <i class="fa-solid fa-eye eye-open"></i>
+              <i class="fa-solid fa-eye-slash eye-closed" style="display:none;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: right; border-top: 1px solid var(--border); padding-top: 20px;">
+        <button type="submit" class="btn" style="background: #ef4444; color: white; padding-left: 24px; padding-right: 24px;">
+          <i class="fa-solid fa-key"></i> {{ t.btn_update_creds }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function togglePass(id, btn) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const eyeOpen = btn.querySelector('.eye-open');
+  const eyeClosed = btn.querySelector('.eye-closed');
+  if (input.type === 'password') {
+    input.type = 'text';
+    if (eyeOpen) eyeOpen.style.display = 'none';
+    if (eyeClosed) eyeClosed.style.display = 'inline-block';
+  } else {
+    input.type = 'password';
+    if (eyeOpen) eyeOpen.style.display = 'inline-block';
+    if (eyeClosed) eyeClosed.style.display = 'none';
+  }
+}
+</script>
+{% endblock %}

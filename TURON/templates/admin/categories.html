@@ -1,0 +1,81 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{{ t.cats_title }}{% endblock %}
+{% block page_title %}{{ t.cats_page_title }}{% endblock %}
+
+{% block content %}
+<div class="grid-cats" style="display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start;">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{ t.cats_list_title }}</h2>
+      <span class="badge badge-primary">{{ categories|length }} {{ t.cats_count_suffix }}</span>
+    </div>
+    <div class="card-body" style="padding: 0;">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">ID</th>
+              <th>{{ t.th_name_uz }}</th>
+              <th>{{ t.th_name_ru }}</th>
+              <th>Slug (URL)</th>
+              <th style="text-align: right;">{{ t.th_actions }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+            <tr>
+              <td>#{{ cat.id }}</td>
+              <td><strong style="color:#166534;">{{ cat.name_uz }}</strong></td>
+              <td><strong style="color:#1e40af;">{{ cat.name_ru }}</strong></td>
+              <td><code>/category/{{ cat.slug }}</code></td>
+              <td style="text-align: right;">
+                <div style="display: inline-flex; gap: 6px;">
+                  <a href="/category/{{ cat.slug }}" target="_blank" class="btn btn-secondary btn-sm" title="{{ t.tip_open_site }}">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <form method="POST" action="/admin/categories/delete/{{ cat.id }}" onsubmit="return confirm('{{ t.confirm_delete_cat }}')" style="display: inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" title="{{ t.tip_delete }}">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{ t.cat_add_title }}</h2>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="/admin/categories/create">
+        <div class="form-group">
+          <label class="form-label" for="name_uz">{{ t.lbl_cat_uz }} <span style="color:red;">*</span></label>
+          <input type="text" id="name_uz" name="name_uz" required class="form-control" placeholder="Masalan: Ta'lim" onkeyup="if(!document.getElementById('slug').value) document.getElementById('slug').value = this.value.toLowerCase().trim().replace(/[^a-z0-9]+/gi, '-');">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="name_ru">{{ t.lbl_cat_ru }} <span style="color:red;">*</span></label>
+          <input type="text" id="name_ru" name="name_ru" required class="form-control" placeholder="Например: Образование">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="slug">URL Slug <span style="color:red;">*</span></label>
+          <input type="text" id="slug" name="slug" required class="form-control" placeholder="education">
+          <small style="color:#64748b; margin-top:4px; display:block;">{{ t.cat_slug_hint }}</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fa-solid fa-plus"></i> {{ t.btn_create_cat }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

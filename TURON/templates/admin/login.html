@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="{{ t.html_lang if t else 'uz' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ t.login_page_title }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f0f4f9; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .login-card { background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); width: 100%; max-width: 420px; padding: 36px; border: 1px solid #e2e8f0; position: relative; }
+    .lang-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .lang-switch { display: inline-flex; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px; gap: 2px; }
+    .lang-switch a { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; text-decoration: none; color: #475569; }
+    .lang-switch a.active { background: #0756F5; color: white; }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand h2 { font-size: 24px; color: #0756F5; margin-bottom: 6px; }
+    .brand p { color: #64748b; font-size: 14px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 8px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; transition: border-color 0.2s; }
+    input:focus { border-color: #0756F5; box-shadow: 0 0 0 3px rgba(7, 86, 245, 0.15); }
+    .btn-submit { width: 100%; padding: 13px; background: #0756F5; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-submit:hover { background: #0540b8; }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px; border-radius: 6px; font-size: 14px; margin-bottom: 20px; text-align: center; }
+    .btn-theme-login { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; cursor: pointer; }
+    body.dark-mode { background: #0f172a; color: #f1f5f9; }
+    body.dark-mode .login-card { background: #1e293b; border-color: #334155; }
+    body.dark-mode label, body.dark-mode .brand p { color: #cbd5e1; }
+    body.dark-mode input[type="text"], body.dark-mode input[type="password"] { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    body.dark-mode .lang-switch { background: #0f172a; border-color: #334155; }
+    body.dark-mode .lang-switch a { color: #94a3b8; }
+    body.dark-mode .btn-theme-login { background: #0f172a; border-color: #334155; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="lang-bar" style="gap: 8px; align-items: center;">
+      <button type="button" class="btn-theme-login" onclick="toggleTheme()" title="Kechki / Kunduzgi rejim">
+        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="theme-icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="/admin/set-lang/uz?redirect=/admin/login" class="{% if admin_lang == 'uz' %}active{% endif %}">UZ</a>
+        <a href="/admin/set-lang/ru?redirect=/admin/login" class="{% if admin_lang == 'ru' %}active{% endif %}">РУ</a>
+      </div>
+    </div>
+
+    <div class="brand">
+      <img src="/img/turon-logo.svg" alt="TURONLIKLAR" style="height: 48px; margin-bottom: 12px;">
+      <p>{{ t.login_subtitle }}</p>
+    </div>
+
+    {% if error %}
+    <div class="alert-error">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/admin/login">
+      <div class="form-group">
+        <label for="username">{{ t.login_username }}</label>
+        <input type="text" id="username" name="username" placeholder="{{ t.login_username_ph }}" autocomplete="username" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label for="password">{{ t.login_password }}</label>
+        <div style="position: relative; display: flex; align-items: center;">
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required style="padding-right: 44px; width: 100%;">
+          <button type="button" onclick="togglePasswordVisibility('password', this)" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: #64748b; padding: 6px; display: flex; align-items: center; justify-content: center;" title="{{ t.toggle_password }}">
+            <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-closed" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">{{ t.login_submit }}</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px;">
+      <a href="/" style="color: #64748b; font-size: 14px; text-decoration: none;">{{ t.login_back }}</a>
+    </div>
+  </div>
+
+  <script>
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const eyeOpen = btn.querySelector('.eye-open');
+      const eyeClosed = btn.querySelector('.eye-closed');
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (eyeOpen) eyeOpen.style.display = 'none';
+        if (eyeClosed) eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        if (eyeOpen) eyeOpen.style.display = 'block';
+        if (eyeClosed) eyeClosed.style.display = 'none';
+      }
+    }
+  </script>
+  <script src="/js/theme.js"></script>
+</body>
+</html>

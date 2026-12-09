@@ -1,0 +1,197 @@
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.theme-toggle-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark-mode main {
+  background-color: #0f172a !important;
+}
+
+body.dark-mode .main-header {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155;
+}
+
+body.dark-mode .navbar {
+  background-color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark-mode .navbar__menu .menu__link,
+body.dark-mode .menu__item a,
+body.dark-mode .menu__link {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .menu__item a:hover,
+body.dark-mode .menu__item a:focus,
+body.dark-mode .menu__item--active a,
+body.dark-mode .navbar__menu .menu__link:hover,
+body.dark-mode .menu__link:hover {
+  color: #60a5fa !important;
+}
+
+body.dark-mode .currency {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .currency span:first-child {
+  color: #60a5fa !important;
+}
+
+body.dark-mode .search-input {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .search-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .languages .language__option,
+body.dark-mode .languages__list {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .theme-toggle-btn {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #fbbf24;
+}
+
+body.dark-mode .theme-toggle-btn:hover {
+  background-color: #334155;
+}
+
+/* Cards & Sections */
+body.dark-mode .covid-block,
+body.dark-mode .popular-news,
+body.dark-mode .apps-block,
+body.dark-mode .ads-placeholder,
+body.dark-mode .contact-card,
+body.dark-mode .card,
+body.dark-mode .modal-box {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* All Dark Text -> Crisp White / Light */
+body.dark-mode .posts__title,
+body.dark-mode .covid-title__text,
+body.dark-mode .stats__item .stats-text-box p,
+body.dark-mode .stats__item:nth-child(3) .stats-text-box h4,
+body.dark-mode .news__title,
+body.dark-mode .popular-news__title,
+body.dark-mode .popular-news__description,
+body.dark-mode .article__title,
+body.dark-mode .article__text,
+body.dark-mode .article__important,
+body.dark-mode .article__wrapper p,
+body.dark-mode .article__wrapper,
+body.dark-mode .form__wrapper-title,
+body.dark-mode .card__title,
+body.dark-mode .covid-block__title,
+body.dark-mode .apps-block__content h4,
+body.dark-mode .modal-box h4,
+body.dark-mode .notification__text,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong {
+  color: #ffffff !important;
+}
+
+body.dark-mode .news__description,
+body.dark-mode .apps-block__content p,
+body.dark-mode .article__wrapper li,
+body.dark-mode .contact-form .card__item-title {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .posts__date,
+body.dark-mode .news__date,
+body.dark-mode .popular-news__date,
+body.dark-mode .covid-block__title span,
+body.dark-mode .article__date,
+body.dark-mode .email__link,
+body.dark-mode .card__item-title {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .article__hashtags a,
+body.dark-mode .article__hashtags span {
+  color: #60a5fa !important;
+}
+
+body.dark-mode .popular-news__item {
+  border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea,
+body.dark-mode .contact-tetxarea,
+body.dark-mode .inputfile + label {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .contact-form input::placeholder,
+body.dark-mode .contact-form textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .notification {
+  background-color: #1e293b !important;
+  border: 1px solid #334155;
+}
+
+body.dark-mode .main-footer {
+  background-color: #0b1324 !important;
+}
+
+body.dark-mode .hamburger,
+body.dark-mode .hamburger::before,
+body.dark-mode .hamburger::after {
+  background-color: #f8fafc !important;
+}
+
+/* Keep admin table & badges readable in dark mode too */
+body.dark-mode .news__item:hover .news__title,
+body.dark-mode .posts__item:hover .posts__title {
+  color: #60a5fa !important;
+}

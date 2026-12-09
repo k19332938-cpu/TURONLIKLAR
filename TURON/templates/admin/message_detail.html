@@ -1,0 +1,69 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{{ t.msg_title_prefix }}{{ msg.id }}{% endblock %}
+{% block page_title %}{{ t.msg_page_prefix }}{{ msg.id }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px;">
+  <div class="card-header">
+    <h2 class="card-title">{{ t.lbl_subject }} {{ msg.subject or t.no_subject }}</h2>
+    <a href="/admin/messages" class="btn btn-secondary btn-sm">{{ t.btn_back_msgs }}</a>
+  </div>
+  <div class="card-body">
+    <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+      <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <span style="font-size: 13px; color: #64748b; display: block;">{{ t.lbl_sender }}</span>
+          <strong style="font-size: 16px; color: #0f172a;">{{ msg.name }}</strong>
+        </div>
+        <div>
+          <span style="font-size: 13px; color: #64748b; display: block;">{{ t.lbl_sent_date }}</span>
+          <strong style="font-size: 14px; color: #0f172a;">{{ msg.created_at }}</strong>
+        </div>
+        <div>
+          <span style="font-size: 13px; color: #64748b; display: block;">{{ t.lbl_email }}</span>
+          <a href="mailto:{{ msg.email }}" style="color: #0756F5; font-weight: 500;">{{ msg.email }}</a>
+        </div>
+        <div>
+          <span style="font-size: 13px; color: #64748b; display: block;">{{ t.lbl_phone }}</span>
+          <a href="tel:{{ msg.phone }}" style="color: #0f172a; font-weight: 500;">{{ msg.phone or t.not_specified }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 24px;">
+      <h4 style="font-size: 15px; margin-bottom: 10px; color: #334155;">{{ t.lbl_msg_text }}</h4>
+      <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 18px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; color: #1e293b;">
+{{ msg.message }}
+      </div>
+    </div>
+
+    {% if msg.file_url %}
+    <div style="margin-bottom: 24px; padding: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <i class="fa-solid fa-file-arrow-down" style="font-size: 24px; color: #0756F5;"></i>
+        <div>
+          <strong style="color: #1e40af;">{{ t.lbl_attached_file }}</strong><br>
+          <small style="color: #3b82f6;">{{ msg.file_url }}</small>
+        </div>
+      </div>
+      <a href="/{{ msg.file_url.lstrip('/') }}" target="_blank" download class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-download"></i> {{ t.btn_download_file }}
+      </a>
+    </div>
+    {% endif %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 20px; flex-wrap: wrap; gap: 12px;">
+      <a href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject or t.reply_subject_default }}" class="btn btn-primary">
+        <i class="fa-solid fa-reply"></i> {{ t.btn_reply_email }}
+      </a>
+
+      <form method="POST" action="/admin/messages/delete/{{ msg.id }}" onsubmit="return confirm('{{ t.confirm_delete_msg_detail }}')">
+        <button type="submit" class="btn btn-danger">
+          <i class="fa-solid fa-trash"></i> {{ t.btn_delete_msg }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

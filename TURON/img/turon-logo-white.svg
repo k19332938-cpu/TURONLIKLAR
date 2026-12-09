@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 72" width="430" height="72" role="img" aria-label="TURONLIKLAR">
+  <defs>
+    <linearGradient id="turonWhiteAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem for dark background -->
+  <rect x="4" y="6" width="60" height="60" rx="15" fill="#FFFFFF"/>
+  <path d="M16 22 H52 V30 H39 V54 H29 V30 H16 Z" fill="#1E3A8A"/>
+  <path d="M18 16 Q34 10 50 16" fill="none" stroke="#0756F5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wordmark: TURONLIKLAR -->
+  <text x="78" y="47" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="2" fill="#FFFFFF">TURONLIKLAR</text>
+
+  <!-- Subtle accent bar under wordmark -->
+  <rect x="80" y="55" width="90" height="4" rx="2" fill="url(#turonWhiteAccent)"/>
+  <text x="178" y="60" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#BFDBFE">AXBOROT PORTALI</text>
+</svg>

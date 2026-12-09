@@ -1,0 +1,167 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{{ t.dash_title }}{% endblock %}
+{% block page_title %}{{ t.dash_page_title }}{% endblock %}
+
+{% block content %}
+<style>
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+  .stat-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 22px; display: flex; align-items: center; gap: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .stat-icon { width: 52px; height: 52px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .stat-info h3 { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+  .stat-info p { font-size: 13px; color: #64748b; font-weight: 500; }
+  .icon-blue { background: #eff6ff; color: #0756F5; }
+  .icon-purple { background: #f5f3ff; color: #7c3aed; }
+  .icon-green { background: #ecfdf5; color: #10b981; }
+  .icon-orange { background: #fff7ed; color: #f97316; }
+</style>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon icon-blue">
+      <i class="fa-solid fa-newspaper"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{ total_news }}</h3>
+      <p>{{ t.stat_total_news }}</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-purple">
+      <i class="fa-solid fa-layer-group"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{ total_categories }}</h3>
+      <p>{{ t.stat_categories }}</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-orange">
+      <i class="fa-solid fa-envelope"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{ unread_messages_count }}</h3>
+      <p>{{ t.stat_new_messages }}</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-green">
+      <i class="fa-solid fa-eye"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{ views_24h }}</h3>
+      <p>{{ t.stat_views_24h }}</p>
+    </div>
+  </div>
+</div>
+
+<div style="display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap;">
+  <a href="/admin/news/create" class="btn btn-primary">
+    <i class="fa-solid fa-plus"></i> {{ t.btn_add_news }}
+  </a>
+  <a href="/admin/categories" class="btn btn-secondary">
+    <i class="fa-solid fa-folder-plus"></i> {{ t.btn_manage_cats }}
+  </a>
+  <a href="/admin/settings" class="btn btn-secondary">
+    <i class="fa-solid fa-sliders"></i> {{ t.btn_site_settings }}
+  </a>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ t.recent_news_title }}</h2>
+    <a href="/admin/news" class="btn btn-secondary btn-sm">{{ t.all_news_link }}</a>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">{{ t.th_image }}</th>
+            <th>{{ t.th_title }}</th>
+            <th>{{ t.th_category }}</th>
+            <th>{{ t.th_views }}</th>
+            <th>{{ t.th_date }}</th>
+            <th style="text-align: right;">{{ t.th_actions }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_news %}
+          <tr>
+            <td>
+              <img src="/{{ item.image_url.lstrip('/') }}" alt="" style="width: 54px; height: 40px; object-fit: cover; border-radius: 4px;">
+            </td>
+            <td>
+              <strong style="color: #0f172a;">{{ item.title }}</strong>
+              {% if item.is_top %}<span class="badge badge-warning" style="margin-left: 6px;">{{ t.badge_top }}</span>{% endif %}
+              {% if item.is_popular %}<span class="badge badge-primary" style="margin-left: 6px;">{{ t.badge_popular }}</span>{% endif %}
+            </td>
+            <td><span class="badge badge-primary">{{ item.category_name }}</span></td>
+            <td>👁 {{ item.views_count }}</td>
+            <td style="color: #64748b; font-size: 13px;">{{ item.created_at }}</td>
+            <td style="text-align: right;">
+              <a href="/article/{{ item.id }}" target="_blank" class="btn btn-secondary btn-sm" title="{{ t.tip_open_site }}"><i class="fa-solid fa-eye"></i></a>
+              <a href="/admin/news/edit/{{ item.id }}" class="btn btn-secondary btn-sm" title="{{ t.tip_edit }}"><i class="fa-solid fa-pen"></i></a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ t.recent_msgs_title }}</h2>
+    <a href="/admin/messages" class="btn btn-secondary btn-sm">{{ t.all_msgs_link }}</a>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ t.th_name }}</th>
+            <th>{{ t.th_contact }}</th>
+            <th>{{ t.th_subject }}</th>
+            <th>{{ t.th_date }}</th>
+            <th>{{ t.th_status }}</th>
+            <th style="text-align: right;">{{ t.th_action }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if recent_messages %}
+            {% for msg in recent_messages %}
+            <tr>
+              <td><strong>{{ msg.name }}</strong></td>
+              <td>{{ msg.email }}<br><small style="color:#64748b;">{{ msg.phone }}</small></td>
+              <td>{{ msg.subject or t.no_subject }}</td>
+              <td style="color:#64748b; font-size:13px;">{{ msg.created_at }}</td>
+              <td>
+                {% if msg.is_read %}
+                  <span class="badge badge-success">{{ t.status_read }}</span>
+                {% else %}
+                  <span class="badge badge-danger">{{ t.status_new }}</span>
+                {% endif %}
+              </td>
+              <td style="text-align: right;">
+                <a href="/admin/messages/{{ msg.id }}" class="btn btn-primary btn-sm">{{ t.btn_read }}</a>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" style="text-align:center; padding: 24px; color: #64748b;">
+                {{ t.no_messages }}
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

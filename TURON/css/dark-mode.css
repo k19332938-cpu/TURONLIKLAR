@@ -97,8 +97,17 @@ body.dark-mode .theme-toggle-btn:hover {
 }
 
 /* Cards & Sections */
+html.dark-mode .covid-block,
+html.dark-mode .popular-news,
+html.dark-mode .popular-news__item,
+html.dark-mode .apps-block,
+html.dark-mode .ads-placeholder,
+html.dark-mode .contact-card,
+html.dark-mode .card,
+html.dark-mode .modal-box,
 body.dark-mode .covid-block,
 body.dark-mode .popular-news,
+body.dark-mode .popular-news__item,
 body.dark-mode .apps-block,
 body.dark-mode .ads-placeholder,
 body.dark-mode .contact-card,
@@ -110,6 +119,9 @@ body.dark-mode .modal-box {
 }
 
 /* All Dark Text -> Crisp White / Light */
+html.dark-mode .posts__title,
+html.dark-mode .popular-news__title,
+html.dark-mode .popular-news__description,
 body.dark-mode .posts__title,
 body.dark-mode .covid-title__text,
 body.dark-mode .stats__item .stats-text-box p,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turonliklar-v4';
+const CACHE_NAME = 'turonliklar-v5';
 const STATIC_ASSETS = [
   '/css/main.css',
   '/css/dark-mode.css',

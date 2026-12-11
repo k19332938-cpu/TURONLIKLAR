@@ -1098,7 +1098,8 @@ a {
 .notification {
   margin-bottom: 25px;
   padding: 25px 20px;
-  background: rgba(239, 186, 84, 0.18);
+  background: rgba(7, 86, 245, 0.08);
+  border: 1px solid rgba(7, 86, 245, 0.18);
   border-radius: 5px;
 }
 
@@ -1123,14 +1124,15 @@ a {
   color: #fff;
   font-size: 20px;
   padding: 8px 15px;
-  background: -webkit-gradient(linear, left top, right top, from(#FE5C28), color-stop(88.43%, rgba(255, 139, 54, 0.9)));
-  background: linear-gradient(90deg, #FE5C28 0%, rgba(255, 139, 54, 0.9) 88.43%);
+  background: -webkit-gradient(linear, left top, right top, from(#0756F5), to(#38BDF8));
+  background: linear-gradient(90deg, #0756F5 0%, #38BDF8 100%);
   border-radius: 5px;
+  transition: all 0.2s ease;
 }
 
 .notification__button:hover, .notification__button:focus {
-  background: -webkit-gradient(linear, left top, right top, from(rgba(255, 139, 54, 0.9)), color-stop(88.43%, #FE5C28));
-  background: linear-gradient(90deg, rgba(255, 139, 54, 0.9) 0%, #FE5C28 88.43%);
+  background: -webkit-gradient(linear, left top, right top, from(#1E3A8A), to(#0756F5));
+  background: linear-gradient(90deg, #1E3A8A 0%, #0756F5 100%);
 }
 
 @media only screen and (max-width: 600px) {

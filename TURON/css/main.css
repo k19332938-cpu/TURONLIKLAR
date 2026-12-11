@@ -2058,3 +2058,29 @@ a {
   }
 }
 /*# sourceMappingURL=main.css.map */
+
+/* HD Graphics, Font & Image Rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+.posts__img,
+.news__img,
+.article__img img,
+.popular-news__img {
+  object-fit: cover;
+  object-position: center;
+}

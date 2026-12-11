@@ -1,6 +1,11 @@
 ﻿import os
+import hmac
+import hashlib
+import secrets
+import time
 import shutil
 import uuid
+from collections import defaultdict
 from pathlib import Path
 from typing import Optional
 
@@ -49,9 +54,43 @@ def get_admin_lang(request: Request) -> str:
         return cookie_lang
     return "uz"
 
+# Security: HMAC-signed session tokens & login rate limiting
+SESSION_SECRET = os.environ.get("SESSION_SECRET") or secrets.token_hex(32)
+LOGIN_ATTEMPTS = defaultdict(list)  # ip -> list of failed timestamps
+MAX_LOGIN_ATTEMPTS = 5
+LOGIN_BLOCK_SECONDS = 300  # 5 minutes
+
+def create_session_token(username: str) -> str:
+    ts = str(int(time.time()))
+    payload = f"{username}:{ts}"
+    sig = hmac.new(SESSION_SECRET.encode(), payload.encode(), hashlib.sha256).hexdigest()
+    return f"{payload}:{sig}"
+
+def verify_session_token(token: Optional[str]) -> bool:
+    if not token or token.count(":") != 2:
+        return False
+    username, ts, sig = token.split(":", 2)
+    expected = hmac.new(SESSION_SECRET.encode(), f"{username}:{ts}".encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(sig, expected):
+        return False
+    try:
+        if time.time() - int(ts) > 86400 * 7:
+            return False
+    except ValueError:
+        return False
+    return True
+
 # Helper for Auth
 def is_admin_logged_in(request: Request) -> bool:
-    return request.cookies.get("admin_session") == "authenticated_sirdaryo24_admin"
+    return verify_session_token(request.cookies.get("admin_session"))
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 @app.get("/admin/set-lang/{lang}")
 async def set_admin_language(lang: str, redirect: Optional[str] = "/admin"):
@@ -333,12 +372,27 @@ async def admin_login_page(request: Request):
 async def admin_login_submit(request: Request, username: str = Form(...), password: str = Form(...)):
     admin_lang = get_admin_lang(request)
     t = admin_translations.get_admin_text(admin_lang)
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    LOGIN_ATTEMPTS[client_ip] = [ts for ts in LOGIN_ATTEMPTS[client_ip] if now - ts < LOGIN_BLOCK_SECONDS]
+    if len(LOGIN_ATTEMPTS[client_ip]) >= MAX_LOGIN_ATTEMPTS:
+        msg = "Juda ko'p noto'g'ri urinish! 5 daqiqadan keyin qayta urinib ko'ring." if admin_lang == "uz" else "Слишком много неудачных попыток! Попробуйте через 5 минут."
+        return templates.TemplateResponse(
+            request=request,
+            name="admin/login.html",
+            context={"error": msg, "t": t, "admin_lang": admin_lang},
+            status_code=429
+        )
+
     user = database.verify_user(username.strip(), password.strip())
     if user:
+        LOGIN_ATTEMPTS.pop(client_ip, None)
         response = RedirectResponse(url="/admin", status_code=303)
-        response.set_cookie(key="admin_session", value="authenticated_sirdaryo24_admin", max_age=86400 * 7, httponly=True)
+        token = create_session_token(user["username"])
+        response.set_cookie(key="admin_session", value=token, max_age=86400 * 7, httponly=True, samesite="lax")
         return response
     else:
+        LOGIN_ATTEMPTS[client_ip].append(now)
         return templates.TemplateResponse(
             request=request,
             name="admin/login.html",

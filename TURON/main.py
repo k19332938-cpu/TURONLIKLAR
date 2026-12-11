@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request, Form, File, UploadFile, Depends, HTTPExcep
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.middleware.gzip import GZipMiddleware
 
 import database
 import translations
@@ -17,6 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent
 database.init_db()
 
 app = FastAPI(title="SIRDARYO 24 News Portal API & Admin")
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 # Mount static folders
 app.mount("/css", StaticFiles(directory=str(BASE_DIR / "css")), name="css")

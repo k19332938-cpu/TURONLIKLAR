@@ -26,10 +26,11 @@
 }
 
 /* Dark Mode Styles */
+html.dark-mode,
+html.dark-mode body,
 body.dark-mode {
   background-color: #0f172a !important;
   color: #f8fafc !important;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body.dark-mode main {

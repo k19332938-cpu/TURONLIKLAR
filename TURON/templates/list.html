@@ -6,6 +6,7 @@
   <title>{% if current_category %}{{ current_category.name }}{% elif search_query %}{{ t.search_prefix }}: {{ search_query }}{% else %}{{ t.all_news }}{% endif %} — TURONLIKLAR</title>
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/dark-mode.css">
+  <script>if(localStorage.getItem('turon_theme')==='dark')document.documentElement.classList.add('dark-mode');</script>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0756F5">
   <meta name="apple-mobile-web-app-capable" content="yes">

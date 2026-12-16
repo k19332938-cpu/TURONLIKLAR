@@ -97,8 +97,12 @@ body.dark-mode .theme-toggle-btn:hover {
 }
 
 /* Cards & Sections */
-html.dark-mode .covid-block,
 html.dark-mode .popular-news,
+body.dark-mode .popular-news {
+  background-color: transparent !important;
+}
+
+html.dark-mode .covid-block,
 html.dark-mode .popular-news-wrapper,
 html.dark-mode .popular-news__list,
 html.dark-mode .popular-news__item,
@@ -108,7 +112,6 @@ html.dark-mode .contact-card,
 html.dark-mode .card,
 html.dark-mode .modal-box,
 body.dark-mode .covid-block,
-body.dark-mode .popular-news,
 body.dark-mode .popular-news-wrapper,
 body.dark-mode .popular-news__list,
 body.dark-mode .popular-news__item,

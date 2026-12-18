@@ -3,6 +3,7 @@
 
   function applyTheme(theme) {
     var isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark-mode', isDark);
     if (document.body) {
       document.body.classList.toggle('dark-mode', isDark);
     }
